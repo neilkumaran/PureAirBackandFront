@@ -1,0 +1,9 @@
+# PureAir Project - robots.txt
+# Prevent search engines from indexing admin/portal areas
+
+User-agent: *
+Allow: /
+
+# Block hidden portal from indexing
+Disallow: /volunteer-portal
+Disallow: /volunteer-portal/
