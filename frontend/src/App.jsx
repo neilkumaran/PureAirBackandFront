@@ -1,3 +1,10 @@
+/**
+ * Main App Component - Handles routing and layout for the entire application
+ * 
+ * Structure:
+ * - Public pages with navbar (Home, About, Contact, etc.)
+ * - Volunteer portal pages without navbar (login and dashboards)
+ */
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import Contacts from './Pages/Contacts/Contacts';
@@ -13,7 +20,10 @@ import VolunteerPortal from './Pages/VolunteerPortal/VolunteerPortal';
 import VolunteerDashboard from './Pages/VolunteerPortal/VolunteerDashboard';
 import AdminDashboard from './Pages/VolunteerPortal/AdminDashboard';
 
-// Layout wrapper that conditionally shows navbar
+/**
+ * Layout wrapper that conditionally renders the navbar
+ * Hides navbar for volunteer portal pages for a cleaner dashboard experience
+ */
 function Layout({ children }) {
   const location = useLocation();
   const hideNavbarRoutes = ['/volunteer-portal'];

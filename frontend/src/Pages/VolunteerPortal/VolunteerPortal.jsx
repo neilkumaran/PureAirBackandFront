@@ -1,3 +1,9 @@
+/**
+ * Volunteer Portal Login Page
+ * 
+ * Handles authentication for both volunteers and admins
+ * Redirects to appropriate dashboard based on user role
+ */
 import React, { useState } from 'react';
 import {
   Box,
@@ -17,6 +23,7 @@ import {
 import Logo from '../../assets/Logo.png';
 
 const VolunteerPortal = () => {
+  // Form state
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -24,6 +31,7 @@ const VolunteerPortal = () => {
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Handle login submission and role-based redirect
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');

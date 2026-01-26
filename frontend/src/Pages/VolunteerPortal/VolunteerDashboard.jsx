@@ -1,3 +1,12 @@
+/**
+ * Volunteer Dashboard
+ * 
+ * Main interface for volunteers to:
+ * - View personal statistics
+ * - Upload CSV submissions
+ * - View and manage their submissions
+ * - Change their password
+ */
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -37,9 +46,12 @@ import Logo from '../../assets/Logo.png';
 import CSVViewer from './Components/CSVViewer';
 
 const VolunteerDashboard = () => {
+  // UI state
   const [activeTab, setActiveTab] = useState(0);
   const [volunteerName, setVolunteerName] = useState('');
   const [loading, setLoading] = useState(true);
+  
+  // Submissions state
   const [submissions, setSubmissions] = useState([]);
   const [submissionsLoading, setSubmissionsLoading] = useState(false);
   const [viewModalOpen, setViewModalOpen] = useState(false);
@@ -65,6 +77,7 @@ const VolunteerDashboard = () => {
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [changingPassword, setChangingPassword] = useState(false);
 
+  // Validate session on component mount - redirect if not authenticated as volunteer
   useEffect(() => {
     const validateSession = async () => {
       try {
@@ -150,7 +163,10 @@ const VolunteerDashboard = () => {
       const data = await response.json();
       
       if (data.success) {
-        // Parse CSV content properly (handles commas inside quoted fields)
+        /**
+         * Parse CSV content properly
+         * Handles commas inside quoted fields (e.g., "Last, First" stays as one field)
+         */
         const parseCSVLine = (line) => {
           const result = [];
           let current = '';

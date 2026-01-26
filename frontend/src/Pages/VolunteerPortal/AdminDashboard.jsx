@@ -1,3 +1,13 @@
+/**
+ * Admin Dashboard
+ * 
+ * Comprehensive admin interface for:
+ * - Viewing system-wide statistics
+ * - Managing user accounts (add, delete, reset passwords)
+ * - Reviewing and approving/rejecting volunteer submissions
+ * - Viewing individual volunteer submission history
+ * - Downloading CSV submissions
+ */
 import React, { useState, useEffect } from 'react';
 import {
   Box,
@@ -49,6 +59,7 @@ import {
 import Logo from '../../assets/Logo.png';
 
 const AdminDashboard = () => {
+  // Navigation and UI state
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedVolunteer, setSelectedVolunteer] = useState(null);
   const [adminName, setAdminName] = useState('');
@@ -72,6 +83,7 @@ const AdminDashboard = () => {
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [resettingPassword, setResettingPassword] = useState(false);
 
+  // Validate session on component mount - redirect if not authenticated as admin
   useEffect(() => {
     const validateSession = async () => {
       try {

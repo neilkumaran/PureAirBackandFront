@@ -1,3 +1,9 @@
+/**
+ * Contact Form Component
+ * 
+ * Uses EmailJS to send contact form submissions directly to the team email
+ * Requires EmailJS configuration (service ID, template ID, user ID)
+ */
 import React, { useState } from 'react';
 import { Box, TextField, Button, Typography, Container } from '@mui/material';
 import emailjs from 'emailjs-com';
@@ -9,6 +15,7 @@ const Form = () => {
     message: ''
   });
 
+  // Update form state on input change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({

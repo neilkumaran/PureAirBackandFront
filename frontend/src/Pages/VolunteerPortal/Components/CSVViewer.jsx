@@ -1,3 +1,12 @@
+/**
+ * CSV Viewer and Upload Component
+ * 
+ * Features:
+ * - Drag & drop or file select for CSV upload
+ * - CSV preview with proper parsing (handles quoted fields)
+ * - File validation (type, size, format)
+ * - Submit to backend API
+ */
 import React, { useState, useCallback } from 'react';
 import {
   Box,
@@ -32,7 +41,10 @@ const CSVViewer = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // Parse a single CSV line, respecting quoted fields with commas
+  /**
+   * Parse a single CSV line, respecting quoted fields with commas
+   * Example: "Last, First",25,"City, State" -> ["Last, First", "25", "City, State"]
+   */
   const parseCSVLine = (line) => {
     const result = [];
     let current = '';
@@ -79,12 +91,13 @@ const CSVViewer = () => {
     return { headers, data };
   };
 
+  // Handle file selection with validation
   const handleFile = (file) => {
     if (!file) return;
     
     setError('');
     
-    // Check file extension
+    // Validate file extension
     const validExtensions = ['.csv'];
     const fileExtension = file.name.toLowerCase().slice(file.name.lastIndexOf('.'));
     if (!validExtensions.includes(fileExtension)) {
@@ -92,14 +105,14 @@ const CSVViewer = () => {
       return;
     }
     
-    // Check MIME type (additional validation)
+    // Validate MIME type (additional security check)
     const validMimeTypes = ['text/csv', 'application/csv', 'text/plain', 'application/vnd.ms-excel'];
     if (file.type && !validMimeTypes.includes(file.type)) {
       setError('Invalid file type. Please upload a CSV file only.');
       return;
     }
     
-    // Check file size (max 10MB)
+    // Validate file size (max 10MB)
     const maxSize = 10 * 1024 * 1024;
     if (file.size > maxSize) {
       setError('File too large. Maximum file size is 10MB.');

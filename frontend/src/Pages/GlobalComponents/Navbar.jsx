@@ -1,3 +1,12 @@
+/**
+ * Main Navigation Bar
+ * 
+ * Responsive navbar with:
+ * - Desktop: Horizontal menu with animated buttons
+ * - Mobile: Hamburger menu with drawer
+ * - Logo with home link
+ * - All major site sections
+ */
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -29,6 +38,7 @@ import {
 } from "@mui/icons-material";
 import Logo from "../../assets/Logo.png";
 
+// Styled button with hover animation and icon effects
 const AnimatedButton = styled(Button)(({ theme }) => ({
   position: "relative",
   overflow: "hidden",
